@@ -1,0 +1,104 @@
+{
+  "endpoint": "https://api.dify.ai/v1/chat-messages",
+  "method": "POST",
+  "headers": {
+    "Authorization": "Bearer <YOUR_APP_KEY>",
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "inputs": {
+      "description": {
+        "type": "string",
+        "required": true,
+        "example": "Sample marketing report test run.",
+        "description": "Description of the campaign or analysis context."
+      },
+      "industry": {
+        "type": "string",
+        "required": true,
+        "example": "E-commerce",
+        "description": "Industry category for contextual analysis."
+      },
+      "mode": {
+        "type": "string",
+        "required": true,
+        "enum": [
+          "Default Summary",
+          "Metric-Specific",
+          "Comparative Analysis",
+          "Forecasting & Trends"
+        ],
+        "example": "Default Summary",
+        "description": "Determines the analytical perspective of the report."
+      },
+      "tone": {
+        "type": "string",
+        "required": true,
+        "enum": [
+          "Professional",
+          "Casual",
+          "Technical",
+          "Executive"
+        ],
+        "example": "Professional",
+        "description": "Controls the writing style of the generated analysis."
+      },
+      "granularity": {
+        "type": "string",
+        "required": true,
+        "enum": [
+          "Detailed",
+          "Summary",
+          "Overview"
+        ],
+        "example": "Detailed",
+        "description": "Defines the level of detail in the analysis."
+      },
+      "metrics": {
+        "type": "string",
+        "required": true,
+        "example": "ROAS: 3.5, CTR: 4.2, CPL: 8.1, ConversionRate: 2.5",
+        "description": "Key campaign metrics provided as a string."
+      },
+      "campaignData": {
+        "type": "string",
+        "required": true,
+        "example": "Campaign A - spend: 1200, revenue: 4200; Campaign B - spend: 800, revenue: 2600",
+        "description": "Campaign-level details, provided as plain text."
+      },
+      "startDate": {
+        "type": "string",
+        "required": true,
+        "format": "YYYY-MM-DD",
+        "example": "2025-09-01",
+        "description": "Start date of the analysis period."
+      },
+      "endDate": {
+        "type": "string",
+        "required": true,
+        "format": "YYYY-MM-DD",
+        "example": "2025-09-30",
+        "description": "End date of the analysis period."
+      }
+    },
+    "query": {
+      "type": "string",
+      "required": true,
+      "example": "Generate a detailed analysis.",
+      "description": "Main user request or instruction to the AI."
+    },
+    "response_mode": {
+      "type": "string",
+      "required": true,
+      "enum": ["streaming", "blocking"],
+      "example": "streaming", 
+      "description": "Response delivery mode. Only streaming is allowed for this project"
+    },
+    "user": {
+      "type": "string",
+      "required": true,
+      "example": "java-test-client",
+      "description": "Unique user identifier for tracking conversation sessions."
+    }
+  }
+}

@@ -1,0 +1,119 @@
+services:
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - "${NGINX_PORT:-80}:80"
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: development
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=/api
+      - NEXT_PUBLIC_BASE_URL=http://localhost 
+      - FRONTEND_PUBLIC_NGROK_URL=${FRONTEND_PUBLIC_NGROK_URL:-http://localhost}
+    depends_on:
+      - backend
+    networks:
+      - app-network
+    command: npm run dev
+
+  backend:
+    build:
+      context: ./backend/ADSummaryBeast
+      dockerfile: Dockerfile
+      target: development
+    volumes:
+      - ./backend/ADSummaryBeast:/app
+      - /app/build
+      - /app/.gradle
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - APP_BASE_URL=http://localhost:8080 
+      - BACKEND_PUBLIC_NGROK_URL=${BACKEND_PUBLIC_NGROK_URL:-test}
+      - DB_HOST=${DB_HOST:-postgres}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASS=${DB_PASS:-password}
+      - DB_NAME=${DB_NAME:-adsummarybeast}
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://${DB_HOST:-postgres}:${DB_PORT:-5432}/${DB_NAME:-adsummarybeast}
+      - SPRING_DATASOURCE_USERNAME=${DB_USER:-postgres}
+      - SPRING_DATASOURCE_PASSWORD=${DB_PASS:-password}
+      - STRIPE_API_KEY=${STRIPE_API_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+    networks:
+      - app-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ./gradlew bootRun
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASS:-password}
+      POSTGRES_DB: ${DB_NAME:-adsummarybeast}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # - ./backend/ADSummaryBeast/src/main/resources/db:/docker-entrypoint-initdb.d   # <- mount for your init.sql
+    networks:
+      - app-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - app-network
+
+  ngrok:
+    image: ngrok/ngrok:alpine
+    container_name: ads-ngrok
+    command: http nginx:80 
+    environment:
+      NGROK_AUTHTOKEN: 33oPWLuxUr0a3hTEigg9eoii1IX_7Q6f9xMFbHHSRQWpcd1de
+      NGROK_API_KEY: 34Q1EVlHFdGUEMw7pCu9FQcd8uX_6TUuz8xtf3qqUis4RsGpA
+    ports:
+      - "4040:4040"
+    networks:
+      - app-network
+    depends_on:
+      - nginx
+
+      
+  
+
+volumes:
+  postgres_data:
+
+networks:
+  app-network:
+    driver: bridge

@@ -1,0 +1,637 @@
+
+/* Validation Component Styles */
+.container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 24px;
+    margin: 0 auto;
+}
+
+/* Header Section */
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.headerContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.headerInfo h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.headerInfo p {
+    font-size: 16px;
+    color: #fff;
+    margin: 0;
+}
+
+.headerActions {
+    display: flex;
+    gap: 12px;
+}
+
+/* Buttons */
+.primaryButton {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.primaryButton:hover:not(.disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.primaryButton.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.secondaryButton {
+    background: white;
+    color: #4a5568;
+    border: 2px solid #e2e8f0;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.secondaryButton:hover {
+    border-color: #cbd5e0;
+    background: #f7fafc;
+}
+
+/* Summary Card */
+.summaryCard {
+    background: white;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.summaryHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.summaryHeader h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2d3748;
+    margin: 0;
+}
+
+.statusBadge {
+    padding: 6px 16px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.statusValid {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.statusInvalid {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+.statusProcessing {
+    background: #fef5e7;
+    color: #744210;
+}
+
+/* Stats Grid */
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 16px;
+}
+
+.statCard {
+    text-align: center;
+    padding: 20px;
+    background: #f7fafc;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.statCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.statValue {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #667eea;
+}
+
+.statLabel {
+    font-size: 12px;
+    color: #718096;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.successValue {
+    color: #48bb78;
+}
+
+.errorValue {
+    color: #e53e3e;
+}
+
+.warningValue {
+    color: #ed8936;
+}
+
+/* Filters */
+.filters {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.filtersTitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 16px;
+}
+
+.filterButtons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filterButton {
+    padding: 8px 16px;
+    border: 2px solid #e2e8f0;
+    background: white;
+    color: #4a5568;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filterButton:hover {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.filterButton.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+/* Issues Container */
+.issuesContainer {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.issuesList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.issueCard {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.issueCard:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.issueCard.error {
+    background: rgba(229, 62, 62, 0.05);
+    border-color: #fed7d7;
+}
+
+.issueCard.warning {
+    background: rgba(237, 137, 54, 0.05);
+    border-color: #fef5e7;
+}
+
+.issueCard.info {
+    background: rgba(102, 126, 234, 0.05);
+    border-color: #e6fffa;
+}
+
+.issueCard.success {
+    background: rgba(72, 187, 120, 0.05);
+    border-color: #c6f6d5;
+}
+
+.issueIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.error .issueIcon {
+    background: #e53e3e;
+    color: white;
+}
+
+.warning .issueIcon {
+    background: #ed8936;
+    color: white;
+}
+
+.info .issueIcon {
+    background: #667eea;
+    color: white;
+}
+
+.success .issueIcon {
+    background: #48bb78;
+    color: white;
+}
+
+.issueContent {
+    flex: 1;
+}
+
+.issueMessage {
+    font-size: 16px;
+    color: #2d3748;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.issueDetails {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.issueField,
+.issueRow {
+    font-size: 14px;
+    color: #718096;
+    font-weight: 500;
+}
+
+.issueSuggestion {
+    font-size: 14px;
+    color: #4a5568;
+    line-height: 1.4;
+    background: rgba(0, 0, 0, 0.02);
+    padding: 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+
+.issueSuggestion strong {
+    color: #2d3748;
+}
+
+.dismissButton {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    color: #718096;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dismissButton:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #4a5568;
+}
+
+/* Report Info */
+.reportInfo {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.reportMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.metaItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.metaItem:last-child {
+    border-bottom: none;
+}
+
+.metaLabel {
+    color: #718096;
+    font-weight: 500;
+}
+
+.metaValue {
+    color: #2d3748;
+    font-weight: 600;
+}
+
+/* Action Buttons */
+.actionButtons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+/* Loading State */
+.loadingCard {
+    background: white;
+    border-radius: 12px;
+    padding: 48px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin: 64px auto;
+    max-width: 400px;
+}
+
+.loadingSpinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e2e8f0;
+    border-radius: 50%;
+    border-top-color: #667eea;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 24px;
+}
+
+.loadingTitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 8px;
+}
+
+.loadingText {
+    color: #718096;
+    font-size: 16px;
+    margin: 0;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Empty State */
+.emptyState {
+    text-align: center;
+    padding: 48px 24px;
+}
+
+.emptyIcon {
+    width: 64px;
+    height: 64px;
+    background: #48bb78;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.emptyTitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 8px;
+}
+
+.emptySubtitle {
+    font-size: 16px;
+    color: #718096;
+    margin: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+
+    .header {
+        padding: 24px;
+    }
+
+    .headerContent {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .headerActions {
+        justify-content: center;
+    }
+
+    .summaryCard {
+        padding: 24px;
+    }
+
+    .statsGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filterButtons {
+        justify-content: center;
+    }
+
+    .issueCard {
+        padding: 16px;
+    }
+
+    .issueDetails {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .actionButtons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .primaryButton,
+    .secondaryButton {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 12px;
+    }
+
+    .header,
+    .summaryCard,
+    .filters,
+    .issuesContainer,
+    .reportInfo {
+        padding: 20px;
+    }
+
+    .headerInfo h1 {
+        font-size: 24px;
+    }
+
+    .statsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .filterButtons {
+        flex-direction: column;
+    }
+
+    .issueCard {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .dismissButton {
+        position: static;
+        align-self: flex-end;
+        margin-top: 8px;
+    }
+}
+
+/* Focus states for accessibility */
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible,
+.filterButton:focus-visible,
+.dismissButton:focus-visible {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* Smooth transitions for state changes */
+.issueCard {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Print styles */
+@media print {
+    .container {
+        background: white;
+        padding: 0;
+        max-width: none;
+    }
+
+    .header,
+    .summaryCard,
+    .issuesContainer,
+    .reportInfo {
+        box-shadow: none;
+        border: 1px solid #e2e8f0;
+    }
+
+    .headerActions,
+    .actionButtons,
+    .filterButtons,
+    .dismissButton {
+        display: none;
+    }
+}

@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: ADSummaryBeast
+  profiles:
+    active: dev
+  flyway:
+    baseline-on-migrate: true
+  # autoconfigure:
+  #   exclude:
+  #     - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+
+  # Database configuration (placeholder)
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:postgres}:${DB_PORT:5432}/${DB_NAME:adsummarybeast}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASS:password}
+    driver-class-name: org.postgresql.Driver
+
+  # JPA configuration (placeholder)
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# Add Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+
+
+
+# Logging configuration
+logging:
+  level:
+    com.adsummarybeast: DEBUG
+    org.springframework.web: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Custom application properties
+app:
+  version: 1.0.0
+  environment: development
+
+# Dify AI Integration Configuration
+dify:
+  api:
+    base-url: ${DIFY_BASE_URL:https://api.dify.ai/v1}
+    api-key: ${DIFY_API_KEY:app-0mVL3QZwaeQfdYWxjia6xAgw}
+    timeout: 60000
+
+ai:
+  logging:
+    usd-to-aud-rate: ${AI_LOGGING_USD_TO_AUD_RATE:1.53}

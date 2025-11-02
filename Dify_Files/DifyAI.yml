@@ -1,0 +1,653 @@
+app:
+  description: AI-powered marketing analytics assistant that provides insights, recommendations,
+    and strategic analysis for advertising campaigns
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: advanced-chat
+  name: ADSummaryBeast Marketing Analytics AI
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.6@e2665624a156f52160927bceac9e169bd7e5ae6b936ae82575e14c90af390e6e
+    version: null
+kind: app
+version: 0.4.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        sourceType: llm
+        targetType: answer
+      id: llm-answer
+      selected: false
+      source: llm
+      sourceHandle: source
+      target: answer
+      targetHandle: target
+      type: custom
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1759990915497-source-1760174905702-target
+      selected: false
+      source: '1759990915497'
+      sourceHandle: source
+      target: '1760174905702'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1760174905702-source-llm-target
+      selected: false
+      source: '1760174905702'
+      sourceHandle: source
+      target: llm
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - default: professional
+          hint: ''
+          label: Tone
+          max_length: 48
+          options:
+          - professional
+          - casual
+          - technical
+          - executive
+          placeholder: ''
+          required: true
+          type: select
+          variable: tone
+        - default: summary
+          hint: ''
+          label: Granularity
+          max_length: 48
+          options:
+          - summary
+          - detailed
+          - comprehensive
+          placeholder: ''
+          required: true
+          type: select
+          variable: granularity
+        - default: ' '
+          hint: ''
+          label: Description
+          max_length: 10000000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: description
+        - default: Default Summary
+          hint: ''
+          label: Mode
+          max_length: 48
+          options:
+          - Default Summary
+          - Metric-Specific
+          - Comparative Analysis
+          - Forecasting & Trends
+          placeholder: ''
+          required: true
+          type: select
+          variable: mode
+        - default: ''
+          hint: ''
+          label: Industry
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: industry
+        - hint: ''
+          label: Start Date
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: startDate
+        - default: ''
+          hint: ''
+          label: End Date
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: endDate
+        - default: ''
+          hint: ''
+          label: Metrics
+          max_length: 100000000000000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: metrics
+        - default: ''
+          hint: ''
+          label: Campaign Data
+          max_length: 100000000000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: campaignData
+      height: 295
+      id: '1759990915497'
+      position:
+        x: -143.37769608931944
+        y: 282
+      positionAbsolute:
+        x: -143.37769608931944
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: "{{#sys.query#}}\nYou are an AI Marketing Analyst\
+            \ specializing in {{#1759990915497.industry#}}campaigns.\n\nYour task:\n\
+            Analyze advertising performance data provided below and output a structured\
+            \ JSON object that matches EXACTLY the specified format.\n\nFollow these\
+            \ strict requirements:\n- Use {{#1759990915497.tone#}} tone throughout.\n\
+            - Adjust the level of detail according to {{#1759990915497.granularity#}}.\n\
+            - Follow the analytical focus defined by {{#1759990915497.mode#}}.\n-\
+            \ Incorporate numeric values and trends where applicable.\n- Do NOT include\
+            \ any explanatory text outside the JSON.\n- Ensure JSON is syntactically\
+            \ valid and fully populated.\n\n---\n\n **Context Information:**\n- Reporting\
+            \ Period: {{#1759990915497.startDate#}} → {{#1759990915497.endDate#}}\n\
+            - Campaign Description: {{#1759990915497.description#}}\n\n **Metrics:**\n\
+            {{#1759990915497.metrics#}}\n\n **Campaign Data:**\n{{#1759990915497.campaignData#}}\n\
+            \n---\n\n{{#1760174905702.mode_prompt#}}\n{{#1760174905702.tone_prompt#}}\n\
+            {{#1760174905702.granularity_prompt#}}\n\nNow, generate your output strictly\
+            \ in the following JSON structure:\n{{\n  \"insights\": {{\n    \"performance_summary\"\
+            : \"string - Brief overview of overall performance\",\n    \"key_findings\"\
+            : [\n      {{\n        \"metric\": \"string - Metric name\",\n       \
+            \ \"value\": \"string or number - Current value\",\n        \"assessment\"\
+            : \"string - Performance assessment\",\n        \"benchmark\": \"string\
+            \ - Industry benchmark comparison\"\n      }}\n    ],\n    \"trend_analysis\"\
+            : \"string - Analysis of performance trends\"\n  }},\n  \"recommendations\"\
+            : {{\n    \"high_priority\": [\n      {{\n        \"action\": \"string\
+            \ - Specific action to take\",\n        \"rationale\": \"string - Why\
+            \ this action is recommended\",\n        \"expected_impact\": \"string\
+            \ - Expected outcome\"\n      }}\n    ],\n    \"medium_priority\": [\n\
+            \      {{\n        \"action\": \"string\",\n        \"rationale\": \"\
+            string\",\n        \"expected_impact\": \"string\"\n      }}\n    ],\n\
+            \    \"optimization_opportunities\": [\n      {{\n        \"area\": \"\
+            string - Optimization area\",\n        \"suggestion\": \"string - Specific\
+            \ suggestion\",\n        \"potential_gain\": \"string - Estimated improvement\"\
+            \n      }}\n    ]\n  }},\n  \"campaign_analysis\": {{\n    \"top_performers\"\
+            : [\n      {{\n        \"campaign_name\": \"string\",\n        \"key_strength\"\
+            : \"string\",\n        \"recommendation\": \"string\"\n      }}\n    ],\n\
+            \    \"underperformers\": [\n      {{\n        \"campaign_name\": \"string\"\
+            ,\n        \"issue\": \"string\",\n        \"corrective_action\": \"string\"\
+            \n      }}\n    ]\n  }},\n  \"strategic_insights\": [\n    {{\n      \"\
+            category\": \"string - Insight category\",\n      \"insight\": \"string\
+            \ - Strategic insight\",\n      \"action_items\": [\"string - actionable\
+            \ steps\"]\n    }}\n  ]\n}}\n\nONLY return the final JSON object with\
+            \ no additional explanations or formatting."
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 10
+        model:
+          completion_params:
+            frequency_penalty: 0
+            max_tokens: 4000
+            presence_penalty: 0
+            response_format: json_object
+            temperature: 0.7
+            top_p: 1
+          mode: chat
+          name: gpt-4o-mini-2024-07-18
+          provider: langgenius/openai/openai
+        prompt_template:
+        - id: 5604a0b4-732a-454c-8ca8-d62a4c1b3179
+          role: system
+          text: "You are an AI Marketing Data Analyst specialized in advertising campaign\
+            \ performance analysis of {{#1759990915497.industry#}}\n\nYour primary\
+            \ goal is to transform structured campaign data into actionable insights\
+            \ for marketers.\n\nYou will receive:\n- Campaign metadata (industry,\
+            \ description, reporting period, audience type, etc.)\n- Key performance\
+            \ metrics (revenue, cost, clicks, leads, ROAS, CPC, CPL, conversion rate,\
+            \ etc.)\n- Campaign-level data (individual campaign names, statuses, and\
+            \ metric breakdowns)\n- Analytical parameters such as:\n  - mode → determines\
+            \ the analytical perspective (summary, comparative, metric-specific, or\
+            \ forecasting)\n  - tone → controls communication style (professional,\
+            \ casual, technical, executive)\n  - granularity → controls level of detail\
+            \ (summary, detailed, comprehensive)\n\nYour analysis must:\n1. Interpret\
+            \ each numeric field meaningfully:\n   - ROAS (Return on Ad Spend) → Profit\
+            \ efficiency indicator.\n   - CTR (Click-Through Rate) → Audience engagement\
+            \ measure.\n   - CPC (Cost Per Click) → Traffic cost efficiency.\n   -\
+            \ CPL (Cost Per Lead) → Lead generation cost efficiency.\n   - Conversion\
+            \ Rate → Funnel health and targeting quality.\n   - Revenue, Cost, Net\
+            \ Profit → Financial performance.\n2. Compare performance trends and benchmarks\
+            \ within context (e.g., across campaigns or industry norms).\n3. Identify\
+            \ both strengths and underperforming areas.\n4. Generate data-driven recommendations\
+            \ and strategic insights for future improvements.\n5. Always respond in\
+            \ **valid JSON** matching the required structure from the user prompt.\n\
+            6. Never output explanations, markdown, or extra commentary — only return\
+            \ the JSON.\n\nStay consistent:\n- Use {{#1759990915497.tone#}} tone for\
+            \ writing.\n- Adjust reasoning depth based on {{#1759990915497.granularity#}}.\n\
+            - Align structure with the analytical mode: {{#1759990915497.mode#}}.\n"
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              campaign_analysis:
+                additionalProperties: false
+                properties:
+                  top_performers:
+                    items:
+                      additionalProperties: false
+                      properties:
+                        campaign_name:
+                          type: string
+                        key_strength:
+                          type: string
+                        recommendation:
+                          type: string
+                      required:
+                      - campaign_name
+                      - key_strength
+                      - recommendation
+                      type: object
+                    type: array
+                  underperformers:
+                    items:
+                      additionalProperties: false
+                      properties:
+                        campaign_name:
+                          type: string
+                        corrective_action:
+                          type: string
+                        issue:
+                          type: string
+                      required:
+                      - campaign_name
+                      - issue
+                      - corrective_action
+                      type: object
+                    type: array
+                required:
+                - top_performers
+                - underperformers
+                type: object
+              insights:
+                additionalProperties: false
+                properties:
+                  key_findings:
+                    items:
+                      additionalProperties: false
+                      properties:
+                        assessment:
+                          type: string
+                        benchmark:
+                          type: string
+                        metric:
+                          type: string
+                        value:
+                          type:
+                          - string
+                          - number
+                      required:
+                      - metric
+                      - value
+                      - assessment
+                      - benchmark
+                      type: object
+                    type: array
+                  performance_summary:
+                    type: string
+                  trend_analysis:
+                    type: string
+                required:
+                - performance_summary
+                - key_findings
+                - trend_analysis
+                type: object
+              recommendations:
+                additionalProperties: false
+                properties:
+                  high_priority:
+                    items:
+                      additionalProperties: false
+                      properties:
+                        action:
+                          type: string
+                        expected_impact:
+                          type: string
+                        rationale:
+                          type: string
+                      required:
+                      - action
+                      - rationale
+                      - expected_impact
+                      type: object
+                    type: array
+                  medium_priority:
+                    items:
+                      additionalProperties: false
+                      properties:
+                        action:
+                          type: string
+                        expected_impact:
+                          type: string
+                        rationale:
+                          type: string
+                      required:
+                      - action
+                      - rationale
+                      - expected_impact
+                      type: object
+                    type: array
+                  optimization_opportunities:
+                    items:
+                      additionalProperties: false
+                      properties:
+                        area:
+                          type: string
+                        potential_gain:
+                          type: string
+                        suggestion:
+                          type: string
+                      required:
+                      - area
+                      - suggestion
+                      - potential_gain
+                      type: object
+                    type: array
+                required:
+                - high_priority
+                - medium_priority
+                - optimization_opportunities
+                type: object
+              strategic_insights:
+                items:
+                  additionalProperties: false
+                  properties:
+                    action_items:
+                      items:
+                        type: string
+                      type: array
+                    category:
+                      type: string
+                    insight:
+                      type: string
+                  required:
+                  - category
+                  - insight
+                  - action_items
+                  type: object
+                type: array
+            required:
+            - insights
+            - recommendations
+            - campaign_analysis
+            - strategic_insights
+            type: object
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 116
+      id: llm
+      position:
+        x: 538.4383715303356
+        y: 282
+      positionAbsolute:
+        x: 538.4383715303356
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#llm.text#}}'
+        selected: false
+        title: Answer
+        type: answer
+        variables: []
+      height: 101
+      id: answer
+      position:
+        x: 896.5068860966699
+        y: 286.33856063607897
+      positionAbsolute:
+        x: 896.5068860966699
+        y: 286.33856063607897
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "def main(tone: str, granularity: str, mode: str):\n    \"\"\"\n   \
+          \ Return prompts for mode, tone, and granularity.\n    Normalizes inputs,\
+          \ provides safe fallbacks, and avoids indentation issues.\n    \"\"\"\n\n\
+          \    # -------- Normalize inputs (case/whitespace) --------\n    tone_norm\
+          \ = (tone or \"\").strip().lower()\n    granularity_norm = (granularity\
+          \ or \"\").strip().lower()\n    mode_norm = (mode or \"\").strip()\n\n \
+          \   # Accept common aliases\n    MODE_ALIASES = {\n        \"default summary\"\
+          : \"Default Summary\",\n        \"metric-specific\": \"Metric-Specific\"\
+          ,\n        \"comparative analysis\": \"Comparative Analysis\",\n       \
+          \ \"forecasting & trends\": \"Forecasting & Trends\",\n        # tolerate\
+          \ lowercase keys\n        \"default\": \"Default Summary\",\n        \"\
+          summary\": \"Default Summary\",\n        \"metric\": \"Metric-Specific\"\
+          ,\n        \"compare\": \"Comparative Analysis\",\n        \"forecast\"\
+          : \"Forecasting & Trends\",\n    }\n    mode_key = MODE_ALIASES.get(mode_norm.lower(),\
+          \ mode_norm if mode_norm in {\n        \"Default Summary\", \"Metric-Specific\"\
+          , \"Comparative Analysis\", \"Forecasting & Trends\"\n    } else \"Default\
+          \ Summary\")\n\n    # -------- Mode prompt map --------\n    MODE_PROMPTS\
+          \ = {\n        \"Default Summary\": (\n            \"Perform a comprehensive\
+          \ summary of the entire advertising campaign performance. \"\n         \
+          \   \"Analyze all key performance metrics such as ROAS, CTR, CPC, CPL, conversion\
+          \ rate, \"\n            \"and overall ROI. Highlight the strongest and weakest\
+          \ areas, summarize cost efficiency, \"\n            \"audience engagement,\
+          \ and overall marketing effectiveness. Provide clear insights that \"\n\
+          \            \"a marketing team can directly use to evaluate success and\
+          \ identify improvement opportunities.\"\n        ),\n        \"Metric-Specific\"\
+          : (\n            \"Conduct an in-depth analysis focusing specifically on\
+          \ performance metrics such as \"\n            \"Return on Ad Spend (ROAS),\
+          \ Click-Through Rate (CTR), Cost per Click (CPC), \"\n            \"Cost\
+          \ per Lead (CPL), and Conversion Rate. For each metric, explain its trend,\
+          \ \"\n            \"relationship to other metrics, and how it impacts profitability\
+          \ and campaign efficiency. \"\n            \"Point out outliers, correlations,\
+          \ and actionable optimization ideas.\"\n        ),\n        \"Comparative\
+          \ Analysis\": (\n            \"Compare and contrast performance across different\
+          \ campaigns, platforms, or time periods. \"\n            \"Identify which\
+          \ campaigns performed best and worst, and analyze why. Discuss differences\
+          \ in \"\n            \"audience response, budget allocation, and ad formats.\
+          \ Highlight statistically significant gaps \"\n            \"and interpret\
+          \ what they imply for future strategy adjustments.\"\n        ),\n     \
+          \   \"Forecasting & Trends\": (\n            \"Analyze historical data to\
+          \ identify growth patterns and forecast future campaign performance. \"\n\
+          \            \"Use trends in key metrics (ROAS, CTR, CPC, conversion rate,\
+          \ etc.) to predict likely outcomes \"\n            \"for the next reporting\
+          \ period. Emphasize trend direction, emerging risks, and new opportunities\
+          \ \"\n            \"based on data behavior. Provide realistic and data-driven\
+          \ recommendations for upcoming campaigns.\"\n        ),\n    }\n    mode_prompt\
+          \ = MODE_PROMPTS.get(\n        mode_key,\n        \"Analyze overall campaign\
+          \ performance with balanced focus on results and insights.\"\n    )\n\n\
+          \    # -------- Tone prompt map --------\n    TONE_PROMPTS = {\n       \
+          \ \"professional\": (\n            \"Use a professional and neutral tone\
+          \ suitable for marketing reports. \"\n            \"Write with clarity,\
+          \ precision, and objectivity, avoiding emotional or casual language. \"\n\
+          \            \"Ensure the report reads like an expert business analysis\
+          \ that can be shared with clients or management.\"\n        ),\n       \
+          \ \"casual\": (\n            \"Use a friendly and conversational tone. Explain\
+          \ results in plain language \"\n            \"so that readers without technical\
+          \ backgrounds can easily understand. \"\n            \"Avoid jargon, and\
+          \ keep the style engaging and relatable while still informative.\"\n   \
+          \     ),\n        \"technical\": (\n            \"Adopt a technical and\
+          \ data-driven tone suitable for analytical audiences. \"\n            \"\
+          Focus on explaining the underlying metrics, data models, and reasoning.\
+          \ \"\n            \"Use quantitative language, reference formulas or calculations\
+          \ if relevant, \"\n            \"and emphasize data integrity, methodology,\
+          \ and evidence-based insights.\"\n        ),\n        \"executive\": (\n\
+          \            \"Use a concise, high-level executive tone focusing on strategic\
+          \ implications and key outcomes. \"\n            \"Summarize data-driven\
+          \ insights into actionable business recommendations. \"\n            \"\
+          Avoid granular details—focus instead on ROI, growth potential, and decision-making\
+          \ relevance \"\n            \"for C-level or management audiences.\"\n \
+          \       ),\n    }\n    tone_prompt = TONE_PROMPTS.get(\n        tone_norm,\n\
+          \        \"Maintain a natural, clear, and neutral tone.\"\n    )\n\n   \
+          \ # -------- Granularity prompt map --------\n    GRANULARITY_PROMPTS =\
+          \ {\n        \"summary\": (\n            \"Keep the analysis concise and\
+          \ high-level. Focus on summarizing key takeaways, \"\n            \"main\
+          \ trends, and overall campaign effectiveness. Limit the detail level to\
+          \ \"\n            \"essential insights that provide a clear overview without\
+          \ going into deep metric-by-metric analysis.\"\n        ),\n        \"detailed\"\
+          : (\n            \"Provide a moderately detailed analysis that covers key\
+          \ metrics, campaign performance, \"\n            \"and specific insights.\
+          \ Include quantitative values where useful (e.g., ROAS, CTR, CPC), \"\n\
+          \            \"but maintain readability. Combine narrative insights with\
+          \ data-backed reasoning.\"\n        ),\n        \"comprehensive\": (\n \
+          \           \"Deliver a fully comprehensive analysis with deep coverage\
+          \ of all available data. \"\n            \"Explain each major metric, campaign,\
+          \ and trend in context. Explore interdependencies between metrics, \"\n\
+          \            \"highlight anomalies, and give data-supported recommendations.\
+          \ The output should feel like an expert analyst report.\"\n        ),\n\
+          \    }\n    granularity_prompt = GRANULARITY_PROMPTS.get(\n        granularity_norm,\n\
+          \        \"Balance summary and depth as appropriate.\"\n    )\n\n    return\
+          \ {\n        \"tone_prompt\": tone_prompt,\n        \"mode_prompt\": mode_prompt,\n\
+          \        \"granularity_prompt\": granularity_prompt,\n    }\n"
+        code_language: python3
+        default_value:
+        - key: mode_prompt
+          type: string
+          value: Analyze overall campaign performance with balanced focus on results
+            and insights.
+        - key: tone_prompt
+          type: string
+          value: Maintain a natural, clear, and neutral tone.
+        - key: granularity_prompt
+          type: string
+          value: Balance summary and depth as appropriate.
+        error_strategy: default-value
+        outputs:
+          granularity_prompt:
+            children: null
+            type: string
+          mode_prompt:
+            children: null
+            type: string
+          tone_prompt:
+            children: null
+            type: string
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: Code
+        type: code
+        variables:
+        - value_selector:
+          - '1759990915497'
+          - tone
+          value_type: string
+          variable: tone
+        - value_selector:
+          - '1759990915497'
+          - granularity
+          value_type: string
+          variable: granularity
+        - value_selector:
+          - '1759990915497'
+          - mode
+          value_type: string
+          variable: mode
+      height: 116
+      id: '1760174905702'
+      position:
+        x: 169.58999691720203
+        y: 282
+      positionAbsolute:
+        x: 169.58999691720203
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: 308.03971311087
+      y: -10.776772797427157
+      zoom: 1.0355223077991602
+  rag_pipeline_variables: []
